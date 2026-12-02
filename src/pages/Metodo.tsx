@@ -5,7 +5,7 @@ import { Reveal } from "@/components/bits";
 export default function Metodo() {
   return (
     <>
-      <PageHeader title="Método y herramientas" lede="Metodologías que trabajan con foco en el talento y el desarrollo de las personas." />
+      <PageHeader title="Método y herramientas" lede="Metodologías que trabajan con foco en el talento y el desarrollo de las personas." stage={2} />
       <section className="blocks" aria-labelledby="tools-title">
         <div className="container">
           <h2 id="tools-title" className="visually-hidden">

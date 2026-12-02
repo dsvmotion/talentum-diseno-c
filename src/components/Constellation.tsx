@@ -14,7 +14,7 @@ const layouts: Record<Kind, { phone: (w: number, h: number) => Layout; desk: (w:
     desk: (w, h) => ({ cx: 0.68, cy: 0.54, r: Math.min(w * 0.3, h * 0.45) }),
   },
   head: {
-    phone: (w, h) => ({ cx: 0.74, cy: 0.5, r: Math.min(w * 0.32, h * 0.4) }),
+    phone: (w, h) => ({ cx: 0.7, cy: 0.36, r: Math.min(w * 0.3, h * 0.32) }),
     desk: (w, h) => ({ cx: 0.78, cy: 0.5, r: Math.min(w * 0.18, h * 0.42) }),
   },
 };

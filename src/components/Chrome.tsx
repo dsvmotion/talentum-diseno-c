@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { contact, nav } from "@/data/content";
 import { TLink, Arrow } from "@/components/TLink";
 import { Diamond } from "@/components/bits";
 import { useGo } from "@/lib/transition";
+import { Constellation } from "@/components/Constellation";
+import type { Engine } from "@/lib/constellation";
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
@@ -144,13 +146,22 @@ export function Footer() {
   );
 }
 
-export function PageHeader({ title, lede, children }: { title: string; lede: string; children?: React.ReactNode }) {
+export function PageHeader({ title, lede, stage = 0 }: { title: string; lede: string; stage?: number }) {
+  const engine = useRef<Engine | null>(null);
+  useEffect(() => {
+    engine.current?.setProgress(stage);
+  }, [stage]);
   return (
     <section className="page-head">
+      <Constellation
+        kind="head"
+        tone="field"
+        engineRef={engine}
+        label="Maqueta ilustrativa: un equipo representado como una constelación de puntos."
+      />
       <div className="container page-head__in">
         <h1>{title}</h1>
         <p className="page-head__lede">{lede}</p>
-        {children}
       </div>
     </section>
   );

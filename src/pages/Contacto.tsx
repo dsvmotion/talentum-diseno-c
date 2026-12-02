@@ -24,7 +24,7 @@ export default function Contacto() {
 
   return (
     <>
-      <PageHeader title="Contacto" lede="Cuéntanos a qué se enfrenta tu organización." />
+      <PageHeader title="Contacto" lede="Cuéntanos a qué se enfrenta tu organización." stage={1} />
       <section className="contact" aria-label="Datos y formulario de contacto">
         <div className="container contact__grid">
           <dl className="contact__data">
