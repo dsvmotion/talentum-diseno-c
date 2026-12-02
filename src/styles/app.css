@@ -254,7 +254,7 @@ html[data-menu-open] { overflow: hidden; }
 .foot-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); padding-top: var(--space-lg); border-top: 1.5px solid var(--color-ink); }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-md); }
 .foot-note { grid-column: 1 / -1; font-size: var(--text-sm); max-width: 70ch; }
-@media (max-width: 52rem) { .foot-grid { grid-template-columns: minmax(0, 1fr); } .site-foot .actions .btn { flex: 1 1 100%; } }
+@media (max-width: 52rem) { .clients__row { font-size: clamp(3rem, 14vw, 4.5rem); } .foot-grid { grid-template-columns: minmax(0, 1fr); } .site-foot .actions .btn { flex: 1 1 100%; } }
 
 /* ---------- inner pages ---------- */
 .page-head { position: relative; isolation: isolate; background: var(--color-field); color: var(--color-ink); min-height: min(56svh, 520px); display: grid; align-items: end; padding: calc(var(--header-h) + var(--space-2xl)) 0 var(--space-xl); overflow: clip; }
