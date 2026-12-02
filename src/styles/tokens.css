@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("/talentum-diseno-c/fonts/clash-grotesk-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(3.25rem, 7.4vw, 8rem);
+  --text-display-s: clamp(2.75rem, 6.2vw, 6.5rem);
+  --text-section: clamp(2.25rem, 4.4vw, 4.75rem);
+  --text-title: clamp(1.5rem, 2.3vw, 2.25rem);
+  --text-lead: clamp(1.125rem, 0.5vw + 1rem, 1.4rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-micro: 140ms; --dur-short: 220ms; --dur-long: 520ms;
+  --color-error: oklch(48% 0.19 27); --color-success: oklch(46% 0.12 150);
+  --container: 1360px; --gutter: clamp(20px, 4vw, 64px); --gap-columns: clamp(20px, 3vw, 48px);
+  --section-gap-s: 96px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --header-h: 72px;
+
+  /* paper: cool mineral, tinted toward the graphite of the brand */
+  --color-paper: oklch(96.2% 0.005 255);
+  --color-paper-2: oklch(92.5% 0.007 255);
+  --color-paper-3: oklch(88.5% 0.009 255);
+  --color-ink: oklch(20% 0.012 265);
+  --color-ink-2: oklch(30% 0.012 265);
+  --color-muted: oklch(42% 0.012 262);
+  --color-rule: oklch(81% 0.01 255);
+  /* the field: Talentum orange #FF6600 */
+  --color-field: oklch(69.6% 0.204 43.5);
+  --color-accent: var(--color-field);
+  --color-accent-ink: var(--color-ink);
+  --color-focus: oklch(52% 0.2 42);
+  --color-focus-ink: var(--color-ink);
+  --color-focus-paper: oklch(52% 0.2 42);
+  /* the graphite of the brand (#313338), used as one surface */
+  --color-graphite: oklch(32.1% 0.009 268);
+  --color-on-graphite: oklch(95% 0.005 255);
+  --color-on-graphite-2: oklch(81% 0.01 260);
+  --color-field-bright: oklch(76% 0.185 52);
+
+  --font-display: "Clash Grotesk", "Albert Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Albert Sans Variable", "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --radius-card: 20px; --radius-img: 20px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em;
+}
