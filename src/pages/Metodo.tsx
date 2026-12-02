@@ -11,10 +11,9 @@ export default function Metodo() {
           <h2 id="tools-title" className="visually-hidden">
             Herramientas
           </h2>
-          {tools.map((t, i) => (
+          {tools.map((t) => (
             <Reveal as="article" className="block" key={t.title}>
               <div className="block__title">
-                <p className="num block__i">{String(i + 1).padStart(2, "0")}</p>
                 <h3>{t.title}</h3>
               </div>
               <div className="block__body">
