@@ -129,7 +129,7 @@ html[data-menu-open] { overflow: hidden; }
   .hero__ticks button::before { display: none; }
   .hero__ticks button { width: 44px; justify-content: center; border-bottom: 2px solid transparent; }
   .hero__ticks button[aria-current="true"] { border-bottom-color: var(--color-accent); }
-  .hero__diamond { right: -0.75rem; top: -2rem; width: 4rem; }
+  .hero__diamond { right: -0.5rem; top: -1.4rem; width: 2.8rem; }
   .hero__side .btn { width: 100%; }
 }
 
