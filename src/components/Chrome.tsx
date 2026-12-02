@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { contact, nav } from "@/data/content";
 import { TLink, Arrow } from "@/components/TLink";
-import { Diamond } from "@/components/bits";
+import { Diamond, HairDiamond } from "@/components/bits";
 import { useGo } from "@/lib/transition";
 import { Constellation } from "@/components/Constellation";
 import type { Engine } from "@/lib/constellation";
@@ -146,19 +146,22 @@ export function Footer() {
   );
 }
 
-export function PageHeader({ title, lede, stage = 0 }: { title: string; lede: string; stage?: number }) {
+export function PageHeader({ title, lede, stage }: { title: string; lede: string; stage?: number }) {
   const engine = useRef<Engine | null>(null);
   useEffect(() => {
-    engine.current?.setProgress(stage);
+    if (stage !== undefined) engine.current?.setProgress(stage);
   }, [stage]);
   return (
     <section className="page-head">
-      <Constellation
-        kind="head"
-        tone="field"
-        engineRef={engine}
-        label="Maqueta ilustrativa: un equipo representado como una constelación de puntos."
-      />
+      {stage !== undefined ? (
+        <Constellation
+          kind="head"
+          engineRef={engine}
+          label="Maqueta ilustrativa: un equipo representado como una red de puntos y líneas finas."
+        />
+      ) : (
+        <HairDiamond className="page-head__diamond" />
+      )}
       <div className="container page-head__in">
         <h1>{title}</h1>
         <p className="page-head__lede">{lede}</p>

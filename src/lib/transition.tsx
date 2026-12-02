@@ -6,7 +6,7 @@ type Phase = "idle" | "cover" | "reveal";
 const Ctx = createContext<(to: string) => void>(() => {});
 export const useGo = () => useContext(Ctx);
 
-/** Page change: an orange sheet covers the screen, the route swaps underneath, the sheet leaves upwards. */
+/** Page change: a graphite sheet covers the screen, the route swaps underneath, the sheet leaves upwards. */
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const loc = useLocation();

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/bits";
 export default function Equipo() {
   return (
     <>
-      <PageHeader title="Equipo y colaboradores" lede="Personas apasionadas por la formación y el desarrollo del potencial humano." stage={3} />
+      <PageHeader title="Equipo y colaboradores" lede="Personas apasionadas por la formación y el desarrollo del potencial humano." />
       <section className="people" aria-label="Equipo de Talentum">
         <div className="container">
           {team.map((m) => (

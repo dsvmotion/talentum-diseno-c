@@ -61,7 +61,6 @@ export function Story() {
       <div className="story__stage">
         <Constellation
           kind="story"
-          tone="paper"
           engineRef={engine}
           label="Maqueta ilustrativa de las cuatro posiciones del método: dispersos, representados fuera, con lo invisible a la vista y en una nueva posición."
         />

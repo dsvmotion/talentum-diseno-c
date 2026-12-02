@@ -9,8 +9,6 @@
  */
 type V3 = [number, number, number];
 
-export type Tone = "field" | "paper";
-
 export interface Layout {
   cx: number; // 0..1 of canvas width
   cy: number; // 0..1 of canvas height
@@ -18,7 +16,6 @@ export interface Layout {
 }
 
 export interface ConstellationOptions {
-  tone: Tone;
   reduced: boolean;
   drift: boolean; // slow idle rotation
   layout: (w: number, h: number) => Layout;
@@ -252,13 +249,14 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
 
     // the floor of the studio: a circle that appears once the team is seen from outside
     const floorA = lerp(idx === 0 ? 0 : 1, 1, 1) * smooth(clamp(shown / 0.9)) * smooth(intro);
-    if (floorA > 0.01) {
+    const rings = floorA > 0.01 ? [1.06, 0.62] : [];
+    for (const rr of rings) {
       c2d.beginPath();
-      const seg = 72;
+      const seg = 96;
       for (let k = 0; k <= seg; k++) {
         const a = (k / seg) * Math.PI * 2;
-        const fx = Math.cos(a) * 1.06;
-        const fz = Math.sin(a) * 1.06;
+        const fx = Math.cos(a) * rr;
+        const fz = Math.sin(a) * rr;
         const fy = -0.42;
         const x1 = fx * cyaw + fz * syaw;
         const z1 = -fx * syaw + fz * cyaw;
@@ -272,15 +270,15 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
       }
       c2d.closePath();
       c2d.strokeStyle = col.edge;
-      c2d.globalAlpha = 0.28 * floorA;
-      c2d.lineWidth = 1;
+      c2d.globalAlpha = (rr > 1 ? 0.3 : 0.14) * floorA;
+      c2d.lineWidth = 0.6;
       c2d.stroke();
     }
 
     // edges: each node to its two nearest neighbours in 3D
     const ring = clamp(shown - 2, 0, 1); // 0..1 across formation 2 -> 3
     const hubW = smooth(ring);
-    c2d.lineWidth = Math.max(1, R / 300);
+    c2d.lineWidth = 0.7;
     const maxD = 0.95;
     const drawn = new Set<string>();
     const edgeList: { a: P; b: P; w: number }[] = [];
@@ -304,8 +302,8 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
         const ghostEdge = i >= REAL || j >= REAL;
         const depth = clamp(1 - (pi.z + pj.z) * 0.18, 0.35, 1);
         c2d.strokeStyle = col.edge;
-        c2d.globalAlpha = (ghostEdge ? 0.4 : 0.62) * (1 - d / maxD) * Math.min(pi.a, pj.a) * depth;
-        if (ghostEdge) c2d.setLineDash([4, 5]);
+        c2d.globalAlpha = (ghostEdge ? 0.5 : 0.7) * (1 - d / maxD) * Math.min(pi.a, pj.a) * depth;
+        if (ghostEdge) c2d.setLineDash([2, 5]);
         else c2d.setLineDash([]);
         c2d.beginPath();
         c2d.moveTo(pi.sx, pi.sy);
@@ -324,7 +322,7 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
         const py = lerp(e.a.sy, e.b.sy, u);
         c2d.globalAlpha = Math.min(1, e.w * 1.6) * Math.sin(u * Math.PI) * 0.95;
         c2d.beginPath();
-        c2d.arc(px, py, Math.max(2, R * 0.009), 0, Math.PI * 2);
+        c2d.arc(px, py, 1.3, 0, Math.PI * 2);
         c2d.fill();
       });
     }
@@ -332,9 +330,9 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
     if (hubW > 0.01) {
       const hub = pts[0];
       c2d.strokeStyle = col.accent;
-      c2d.lineWidth = Math.max(1.5, R / 200);
+      c2d.lineWidth = 0.8;
       for (let j = 1; j < REAL; j++) {
-        c2d.globalAlpha = 0.9 * hubW * pts[j].a;
+        c2d.globalAlpha = 0.6 * hubW * pts[j].a;
         c2d.beginPath();
         c2d.moveTo(hub.sx, hub.sy);
         c2d.lineTo(pts[j].sx, pts[j].sy);
@@ -346,7 +344,7 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
           const u = (clock * 0.22 + j * 0.19) % 1;
           c2d.globalAlpha = hubW * Math.sin(u * Math.PI);
           c2d.beginPath();
-          c2d.arc(lerp(hub.sx, pts[j].sx, u), lerp(hub.sy, pts[j].sy, u), Math.max(2, R * 0.009), 0, Math.PI * 2);
+          c2d.arc(lerp(hub.sx, pts[j].sx, u), lerp(hub.sy, pts[j].sy, u), 1.4, 0, Math.PI * 2);
           c2d.fill();
         }
       }
@@ -354,29 +352,34 @@ export function createConstellation(canvas: HTMLCanvasElement, opts: Constellati
 
     // nodes, far to near
     const order = [...pts].sort((a, b) => b.z - a.z);
-    const baseR = Math.max(5, R * 0.032);
+    const baseR = Math.max(2.3, R * 0.0105);
     for (const p of order) {
       if (p.a < 0.02) continue;
       const depth = clamp(1 - p.z * 0.22, 0.45, 1);
-      const rad = baseR * p.s * (p.i === 0 ? 1.7 : 1) * (1 + p.hot * 0.6);
+      const rad = baseR * p.s * (p.i === 0 ? 1.55 : 1) * (1 + p.hot * 0.5);
       c2d.globalAlpha = p.a * depth;
       if (p.i >= REAL) {
         c2d.beginPath();
-        c2d.arc(p.sx, p.sy, rad * 1.1, 0, Math.PI * 2);
+        c2d.arc(p.sx, p.sy, rad * 1.5, 0, Math.PI * 2);
         c2d.strokeStyle = col.ghost;
-        c2d.lineWidth = Math.max(1.25, rad * 0.22);
+        c2d.lineWidth = 0.7;
         c2d.stroke();
       } else {
+        // a small solid point inside a hairline ring
         c2d.beginPath();
         c2d.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
         c2d.fillStyle = p.i === 0 ? col.hub : col.node;
         c2d.fill();
+        c2d.beginPath();
+        c2d.arc(p.sx, p.sy, rad * 2.5 + p.hot * rad, 0, Math.PI * 2);
+        c2d.strokeStyle = p.i === 0 ? col.hub : col.node;
+        c2d.lineWidth = 0.6;
+        c2d.globalAlpha = p.a * depth * (p.i === 0 ? 0.55 : 0.22 + p.hot * 0.4);
+        c2d.stroke();
         if (p.i === 0) {
           c2d.beginPath();
-          c2d.arc(p.sx, p.sy, rad * 1.9 + Math.sin(clock * 2) * (opts.reduced ? 0 : rad * 0.12), 0, Math.PI * 2);
-          c2d.strokeStyle = col.hub;
-          c2d.lineWidth = Math.max(1.25, rad * 0.14);
-          c2d.globalAlpha = p.a * 0.55;
+          c2d.arc(p.sx, p.sy, rad * 4.4 + Math.sin(clock * 1.6) * (opts.reduced ? 0 : rad * 0.35), 0, Math.PI * 2);
+          c2d.globalAlpha = p.a * depth * 0.28;
           c2d.stroke();
         }
       }

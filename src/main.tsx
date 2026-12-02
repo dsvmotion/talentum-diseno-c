@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/albert-sans";
+import "@fontsource-variable/montserrat";
+import "@fontsource-variable/hanken-grotesk";
 import "@/styles/app.css";
 import App from "@/App";
 

@@ -59,3 +59,12 @@ export function Diamond({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
+
+/** A large hairline diamond, the shape of Talentum's mark, drawn once in the accent. */
+export function HairDiamond({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false">
+      <path d="M50 1.5 98.5 50 50 98.5 1.5 50Z" pathLength={1} stroke="currentColor" strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}

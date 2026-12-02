@@ -1,17 +1,13 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
-import { createConstellation, type Engine, type Layout, type Tone } from "@/lib/constellation";
+import { createConstellation, type Engine, type Layout } from "@/lib/constellation";
 import { useIsPhone, useReducedMotion } from "@/lib/hooks";
 
-type Kind = "hero" | "story" | "head";
+type Kind = "story" | "head";
 
 const layouts: Record<Kind, { phone: (w: number, h: number) => Layout; desk: (w: number, h: number) => Layout }> = {
-  hero: {
-    phone: (w, h) => ({ cx: 0.5, cy: 0.31, r: Math.min(w * 0.46, h * 0.3) }),
-    desk: (w, h) => ({ cx: 0.72, cy: 0.5, r: Math.min(w * 0.29, h * 0.44) }),
-  },
   story: {
     phone: (w, h) => ({ cx: 0.5, cy: 0.5, r: Math.min(w * 0.36, h * 0.38) }),
-    desk: (w, h) => ({ cx: 0.7, cy: 0.54, r: Math.min(w * 0.232, h * 0.37) }),
+    desk: (w, h) => ({ cx: 0.7, cy: 0.54, r: Math.min(w * 0.2, h * 0.34) }),
   },
   head: {
     phone: (w, h) => ({ cx: 0.7, cy: 0.36, r: Math.min(w * 0.3, h * 0.32) }),
@@ -21,13 +17,11 @@ const layouts: Record<Kind, { phone: (w: number, h: number) => Layout; desk: (w:
 
 export function Constellation({
   kind,
-  tone,
   label,
   engineRef,
   intro = false,
 }: {
   kind: Kind;
-  tone: Tone;
   label: string;
   engineRef?: MutableRefObject<Engine | null>;
   intro?: boolean;
@@ -41,7 +35,6 @@ export function Constellation({
     if (!el) return;
     const l = layouts[kind];
     const engine = createConstellation(el, {
-      tone,
       reduced,
       drift: kind !== "story",
       intro,
@@ -55,7 +48,7 @@ export function Constellation({
       engine.destroy();
       if (engineRef) engineRef.current = null;
     };
-  }, [kind, tone, reduced, phone, intro, engineRef]);
+  }, [kind, reduced, phone, intro, engineRef]);
 
-  return <canvas ref={ref} className="constellation" data-tone={tone} data-kind={kind} role="img" aria-label={label} />;
+  return <canvas ref={ref} className="constellation" data-kind={kind} role="img" aria-label={label} />;
 }

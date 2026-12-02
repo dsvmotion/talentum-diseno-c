@@ -5,7 +5,7 @@ import { Reveal } from "@/components/bits";
 export default function Programas() {
   return (
     <>
-      <PageHeader title="Programas" lede="Un itinerario es más potente que un taller aislado." stage={0} />
+      <PageHeader title="Programas" lede="Un itinerario es más potente que un taller aislado." />
       <section className="blocks" aria-label="Programas de Talentum">
         <div className="container">
           {programs.map((p) => (

@@ -1,10 +1,10 @@
 # Talentum, propuesta de diseño C
 
-Prototipo navegable (Vite + React + TypeScript + GSAP ScrollTrigger). Idea: un equipo se entiende mirándolo desde fuera; la página es la sala donde se colocan sus personas y el scroll las lleva a otra posición.
+Prototipo navegable (Vite + React + TypeScript + GSAP ScrollTrigger). Idea: la sala de un coach. Pared blanca, un rotulador grafito y una línea naranja; la portada muestra a personas trabajando en la pared del estudio y el método redibuja al equipo con líneas finas.
 
-- Paleta: campo naranja Talentum (#FF6600), papel gris mineral, grafito de marca (#313338) como una sola superficie.
-- Tipografía: Clash Grotesk (titulares) y Albert Sans (texto).
-- Firma: constelación 3D proyectada en canvas, que sigue al puntero en escritorio, se arrastra en móvil y recorre cuatro posiciones con el scroll.
+- Paleta: blanco de talentum.es, grafito de marca (#313338) como superficie y el naranja #FF6600 solo como acento.
+- Tipografía: Montserrat (la de talentum.es, titulares en peso ligero) y Hanken Grotesk (texto, versión refinada de la Open Sans del sitio).
+- Firma: red de líneas finas proyectada en canvas dentro del capítulo fijado del método; se arrastra en móvil y recorre cuatro posiciones con el scroll.
 
 ```
 npm install
